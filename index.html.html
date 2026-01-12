@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stranger Things Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --st-red: #e71d23;
+    --st-glow: rgba(231, 29, 35, 0.6);
+    --bg-black: #050505;
+  }
+
+  body {
+    background-color: var(--bg-black);
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .st-font {
+    font-family: 'Crimson Text', serif;
+    text-transform: uppercase;
+    color: var(--st-red);
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--st-glow);
+  }
+
+  h1 { 
+    font-size: clamp(2.5rem, 7vw, 4.5rem); 
+    font-weight: 700; 
+    border-top: 3px solid var(--st-red); 
+    border-bottom: 3px solid var(--st-red); 
+    display: table; 
+    margin: 40px auto; 
+    padding: 10px 40px; 
+  }
+
+  .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #bbb;
+    margin-bottom: 40px;
+    text-align: justify;
+    background: rgba(255,255,255,0.03);
+    padding: 25px;
+    border: 1px solid #222;
+  }
+
+  .nav-buttons, .season-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid #444;
+    color: white;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    border-color: var(--st-red);
+    box-shadow: 0 0 15px var(--st-glow);
+    color: var(--st-red);
+  }
+
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .character-box {
+    border: 1px solid #1a1a1a;
+    padding: 12px;
+    background: #0d0d0d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid var(--st-red);
+  }
+
+  .char-n { color: var(--st-red); font-weight: 600; font-family: 'Crimson Text', serif; text-transform: uppercase; font-size: 0.9rem;}
+  .char-r { font-size: 0.8rem; color: #888; }
+
+  .info-list { list-style: none; padding: 0; text-align: left; }
+  .info-list li {
+    background: #0f0f0f;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-left: 4px solid var(--st-red);
+  }
+  .info-list b { color: var(--st-red); font-family: 'Crimson Text', serif; font-size: 1.2rem; text-transform: uppercase; display: block; margin-bottom: 5px;}
+
+  #season-detail {
+    text-align: left;
+    background: #0a0a0a;
+    padding: 25px;
+    border: 1px solid #222;
+    margin-top: 20px;
+  }
+  .ep-title { color: var(--st-red); font-weight: 600; margin-top: 15px; display: block; text-transform: uppercase; font-family: 'Crimson Text'; font-size: 1.1rem;}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Stranger Things Guide</h1>
+
+  <div id="intro-section" class="section active">
+    <div class="intro-text">
+      Welcome to the ultimate Stranger Things guide! This webpage is your comprehensive resource for everything related to the hit series. Dive into detailed summaries of each season, explore the mysterious monsters that haunt Hawkins, meet the beloved characters and cast that bring the story to life, and discover the various locations that form the backdrop of this supernatural saga.
+    </div>
+    <div class="nav-buttons">
+      <button onclick="showSection('characters-section')">Characters & Cast</button>
+      <button onclick="showSection('monsters-section')">Monsters</button>
+      <button onclick="showSection('seasons-section')">Seasons & Episodes</button>
+      <button onclick="showSection('places-section')">Places</button>
+    </div>
+  </div>
+
+  <div class="section" id="characters-section">
+    <button onclick="showIntro()">← Back to Home</button>
+    <h2>Characters & Cast</h2>
+    <div class="character-grid">
+      <div class="character-box"><span class="char-n">Joyce Byers</span><span class="char-r">Winona Ryder</span></div>
+      <div class="character-box"><span class="char-n">Jim Hopper</span><span class="char-r">David Harbour</span></div>
+      <div class="character-box"><span class="char-n">Eleven / Jane Hopper</span><span class="char-r">Millie Bobby Brown</span></div>
+      <div class="character-box"><span class="char-n">Mike Wheeler</span><span class="char-r">Finn Wolfhard</span></div>
+      <div class="character-box"><span class="char-n">Dustin Henderson</span><span class="char-r">Gaten Matarazzo</span></div>
+      <div class="character-box"><span class="char-n">Lucas Sinclair</span><span class="char-r">Caleb McLaughlin</span></div>
+      <div class="character-box"><span class="char-n">Will Byers</span><span class="char-r">Noah Schnapp</span></div>
+      <div class="character-box"><span class="char-n">Nancy Wheeler</span><span class="char-r">Natalia Dyer</span></div>
+      <div class="character-box"><span class="char-n">Jonathan Byers</span><span class="char-r">Charlie Heaton</span></div>
+      <div class="character-box"><span class="char-n">Steve Harrington</span><span class="char-r">Joe Keery</span></div>
+      <div class="character-box"><span class="char-n">Robin Buckley</span><span class="char-r">Maya Hawke</span></div>
+      <div class="character-box"><span class="char-n">Max Mayfield</span><span class="char-r">Sadie Sink</span></div>
+      <div class="character-box"><span class="char-n">Erica Sinclair</span><span class="char-r">Priah Ferguson</span></div>
+      <div class="character-box"><span class="char-n">Murray Bauman</span><span class="char-r">Brett Gelman</span></div>
+      <div class="character-box"><span class="char-n">Karen Wheeler</span><span class="char-r">Cara Buono</span></div>
+      <div class="character-box"><span class="char-n">Ted Wheeler</span><span class="char-r">Joe Chrest</span></div>
+      <div class="character-box"><span class="char-n">Holly Wheeler</span><span class="char-r">Nell Fisher</span></div>
+      <div class="character-box"><span class="char-n">Dr. Martin Brenner</span><span class="char-r">Matthew Modine</span></div>
+      <div class="character-box"><span class="char-n">Dr. Sam Owens</span><span class="char-r">Paul Reiser</span></div>
+      <div class="character-box"><span class="char-n">Bob Newby</span><span class="char-r">Sean Astin</span></div>
+      <div class="character-box"><span class="char-n">Billy Hargrove</span><span class="char-r">Dacre Montgomery</span></div>
+      <div class="character-box"><span class="char-n">Suzie Bingham</span><span class="char-r">Gabriella Pizzolo</span></div>
+      <div class="character-box"><span class="char-n">Chrissy Cunningham</span><span class="char-r">Grace Van Dien</span></div>
+      <div class="character-box"><span class="char-n">Eddie Munson</span><span class="char-r">Joseph Quinn</span></div>
+      <div class="character-box"><span class="char-n">Jason Carver</span><span class="char-r">Mason Dye</span></div>
+      <div class="character-box"><span class="char-n">Argyle</span><span class="char-r">Eduardo Franco</span></div>
+      <div class="character-box"><span class="char-n">Vecna / One / Henry Creel</span><span class="char-r">Jamie Campbell Bower</span></div>
+      <div class="character-box"><span class="char-n">Victor Creel</span><span class="char-r">Robert Englund</span></div>
+      <div class="character-box"><span class="char-n">Dmitri “Enzo” Antonov</span><span class="char-r">Tom Wlaschiha</span></div>
+      <div class="character-box"><span class="char-n">Yuri Ismaylov</span><span class="char-r">Nikola Đuričko</span></div>
+      <div class="character-box"><span class="char-n">Vickie</span><span class="char-r">Amybeth McNulty</span></div>
+      <div class="character-box"><span class="char-n">Patrick McKinney</span><span class="char-r">Myles Truitt</span></div>
+      <div class="character-box"><span class="char-n">Fred Benson</span><span class="char-r">Logan Riley Bruner</span></div>
+      <div class="character-box"><span class="char-n">Angela</span><span class="char-r">Elodie Grace Orkin</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="monsters-section">
+    <button onclick="showIntro()">← Back to Home</button>
+    <h2>Monsters</h2>
+    <ul class="info-list">
+      <li><b>Vecna / One / Henry Creel (S4, S5):</b> A humanoid Upside Down entity. Kills using trauma, opens rifts, manipulates minds, and orchestrates attacks.</li>
+      <li><b>Demogorgon (S1, S2):</b> Humanoid predator from the Upside Down. Hunts humans, strong and fast.</li>
+      <li><b>Demogorgon Variants / Evolved Demogorgon (S3):</b> Larger, stronger versions of the original.</li>
+      <li><b>Demodogs (S2, S3, S5):</b> Dog-like creatures from Demogorgon offspring. Fast, vicious, and loyal to the Mind Flayer.</li>
+      <li><b>Demobats (S2, S3):</b> Flying bat-like creatures from the Upside Down.</li>
+      <li><b>Mind Flayer – Original Form (S5):</b> Gigantic shadow monster from the Upside Down.</li>
+      <li><b>Mind Flayer – Possessed Humans / Flayed Form (S2, S3, S5):</b> Humans controlled by the Mind Flayer.</li>
+      <li><b>Mind Flayer – Massive Shadow Form (S2, S3):</b> Enormous shadow entity.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="places-section">
+    <button onclick="showIntro()">← Back to Home</button>
+    <h2>Places</h2>
+    <ul class="info-list">
+      <li><b>Hawkins (Normal World):</b> Small Indiana town. Site of disappearances and lab experiments.</li>
+      <li><b>Upside Down:</b> Dark, decaying parallel dimension. Source of terror and rifts.</li>
+      <li><b>Hawkins Lab:</b> Government lab conducting experiments and gateway to the Upside Down.</li>
+      <li><b>Russian Base:</b> Underground facility in S3–S4. Reopens gates to the Upside Down.</li>
+      <li><b>Vecna’s Mind:</b> Mental realm created by Vecna. Victims experience trauma here.</li>
+      <li><b>Rift Zones:</b> Cracks between Hawkins and Upside Down. Allow monsters to enter freely.</li>
+      <li><b>Nina’s Isolation:</b> Prison-like mental labs for Eleven (Nina) experiments.</li>
+      <li><b>Abyss (S5):</b> Deeper, darker layer of the Upside Down. Home to powerful rift monsters.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="seasons-section">
+    <button onclick="showIntro()">← Back to Home</button>
+    <h2>Seasons & Episodes</h2>
+    <div class="season-buttons">
+      <button onclick="shSeason('S1')">S1</button>
+      <button onclick="shSeason('S2')">S2</button>
+      <button onclick="shSeason('S3')">S3</button>
+      <button onclick="shSeason('S4')">S4</button>
+      <button onclick="shSeason('S5')">S5</button>
+    </div>
+    <div id="season-detail" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function showIntro() {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('intro-section').classList.add('active');
+  }
+
+  const data = {
+    'S1': `<b> Season 1 </b><br>In 1983 Hawkins, young Will Byers disappears mysteriously. His friends, family, and Chief Hopper investigate, uncovering a secret lab and a girl with supernatural powers, Eleven. The Upside Down, a dark parallel dimension, is revealed. Demogorgon attacks, secrets are exposed, and friendships, courage, and love are tested to save Will and Hawkins.<br><br><b></b><br>
+    <span class="ep-title">1) Chapter One: The Vanishing of Will Byers</span>Will disappears while biking home. Joyce senses supernatural signs and contacts Hopper for help. Mike, Dustin, and Lucas begin searching, discovering Eleven, a mysterious girl with a shaved head and telekinetic powers. Hawkins Lab hides dark secrets. The town faces the beginning of the Upside Down’s invasion.<br>
+    <span class="ep-title">2) Chapter Two: The Weirdo on Maple Street</span>Mike hides Eleven in his house. Eleven shows powers and hints at Will’s location. Dustin and Lucas join the search, learning about Hawkins Lab’s experiments. Tensions rise as the group struggles to trust Eleven. Supernatural danger subtly spreads as the Upside Down begins to touch the real world.<br>
+    <span class="ep-title">3) Chapter Three: Holly, Jolly</span>Will’s fate becomes clearer through Eleven’s visions. The gang discovers connections between Hawkins Lab and the Upside Down. Hopper investigates lab activities and faces government obstruction. Friends bond under pressure, learning Eleven’s abilities are key to locating Will. Hawkins begins experiencing strange occurrences.<br>
+    <span class="ep-title">4) Chapter Four: The Body</span>A body believed to be Will is found but isn’t him. Eleven’s powers reveal more about the Upside Down. Hopper confronts lab authorities. Tension rises as supernatural events escalate. The group uncovers the reality that the Upside Down is real and dangerous. Hawkins is more vulnerable than ever.<br>
+    <span class="ep-title">5) Chapter Five: The Flea and the Acrobat</span>Eleven recalls her time at Hawkins Lab, revealing her past. The gang learns more about Demogorgon and its connection to Will. Nancy and Jonathan investigate Barb’s disappearance. Clues begin converging, but danger grows. Eleven’s emotional vulnerability strengthens the group’s bond and highlights the stakes.<br>
+    <span class="ep-title">6) Chapter Six: The Monster</span>Demogorgon captures Barb, showing the creature’s lethality. The gang devises strategies to save Will. Eleven’s powers continue to grow. The Upside Down’s threat intensifies. Hawkins Lab’s dark secrets emerge further, revealing sinister motives. Relationships are tested, courage is required, and the monster’s danger becomes undeniable.<br>
+    <span class="ep-title">7) Chapter Seven: The Bathtub</span>The group attempts a psychic connection with Eleven to locate Will. Eleven regains strength, visions intensify, and clues lead to the Upside Down portal. Tension peaks as the team approaches the final confrontation. Hawkins Lab becomes increasingly exposed. Friends prepare for a dangerous rescue mission.<br>
+    <span class="ep-title">8) Chapter Eight: The Upside Down</span>The season finale: the gang enters the Upside Down to rescue Will. Eleven confronts Demogorgon, using her powers to save him at great personal risk. Hawkins Lab’s secrets are partially revealed. Will is saved but changed. The town faces lingering danger, setting up future seasons.`,
+    
+    'S2': `<b 2 </b><br>One year after the Mind Flayer’s defeat, Hawkins struggles with supernatural aftershocks. Will experiences visions of the Upside Down, signaling a new threat. Eleven searches for her past. The gang confronts Demodogs, hidden Soviet experiments, and the Mind Flayer’s growing power. Loyalties, friendship, and courage are tested as Hawkins faces annihilation.<br><br><b></b><br>
+    <span class="ep-title">1) Chapter One: MADMAX</span>Life seems normal, but Will’s visions of a shadowy figure in the Upside Down grow stronger. New girl Max joins the school, stirring rivalries. Hopper is wary of Hawkins’ strange occurrences. Dustin discovers a mysterious creature from the Upside Down. Subtle cracks in reality hint that evil is returning.<br>
+    <span class="ep-title">2) Chapter Two: Trick or Treat, Freak</span>Halloween chaos erupts as the gang tries to protect Will from the growing influence of the Upside Down. Demodogs appear, spreading terror. Nancy and Jonathan investigate mysterious deaths while Hopper struggles with secrets from Hawkins Lab. Will’s connection to the Mind Flayer deepens, foreshadowing a massive threat.<br>
+    <span class="ep-title">3) Chapter Three: The Pollywog</span>Dustin cares for his new creature, “D’Artagnan,” while the gang investigates the Mind Flayer’s resurgence. Eleven struggles with isolation and the need for friendship. Will’s visions intensify, showing the Mind Flayer’s plan. Hawkins’ peaceful façade collapses as supernatural danger spreads, revealing the Upside Down’s power over the town.<br>
+    <span class="ep-title">4) Chapter Four: Will the Wise</span>Will becomes increasingly possessed by the Mind Flayer, revealing the villain’s plan to control Hawkins’ residents. Joyce, Hopper, and the gang uncover more about the creature’s influence. Eleven’s powers are key, but limited. The town faces growing fear as the line between the Upside Down and reality blurs dangerously.<br>
+    <span class="ep-title">5) Chapter Five: Dig Dug</span>The Mind Flayer’s reach expands as citizens become possessed. Demodogs threaten innocent lives. The gang scrambles to protect Hawkins, while Eleven and Max train to combat supernatural threats. Will’s worsening connection to the Mind Flayer creates tension and urgency. The Upside Down is proving more dangerous than ever before.<br>
+    <span class="ep-title">6) Chapter Six: The Spy</span>Eleven struggles with feelings of abandonment and identity, secretly spying on her friends while testing her powers. Will’s possession worsens, causing him to attack those around him. Hawkins faces escalating chaos, and the gang works desperately to uncover the Mind Flayer’s plan before it fully emerges.<br>
+    <span class="ep-title">7) Chapter Seven: The Lost Sister</span>Eleven travels to find her “sister” Kali / Eight in Chicago, exploring powers, anger, and revenge. She learns control and the consequences of violence, gaining insight into herself. Meanwhile, Hawkins faces the growing threat of the Mind Flayer without her. Emotional growth prepares Eleven for future battles.<br>
+    <span class="ep-title">8) Chapter Eight: The Mind Flayer</span>Will’s possession connects him directly to the Mind Flayer, which begins building a deadly army of flayed citizens. The gang devises plans to save him and stop the creature. Personal conflicts and supernatural attacks intensify, revealing the Mind Flayer’s intelligence and the stakes for Hawkins’ survival.<br>
+    <span class="ep-title">9) Chapter Nine: The Gate</span>The gang discovers the Mind Flayer’s portal to the Upside Down and plans to close it. Sacrifices are made, battles fought, and the town’s safety is temporarily restored. Hawkins survives, but the Upside Down remains a threat. The season ends with lingering danger and foreshadowing of future horrors.`,
+
+    'S3': `<b> Season 3 </b><br>It’s summer 1985 in Hawkins. The gang enjoys romance, malls, and carefree fun, but the Soviets reopen a secret lab, awakening the Mind Flayer. Possessing townspeople and building a monstrous army, it threatens Hawkins. Friends must unite, face personal challenges, and fight terrifying creatures. Sacrifices and destruction leave the town forever changed.<br><br><b></b><br>
+    <span class="ep-title">1) Chapter One: Suzie, Do You Copy?</span>Summer brings new relationships and fun at the mall. Dustin communicates with Suzie from camp. Strange occurrences hint at something lurking beneath Hawkins. Teenagers experience unexplained events, while the gang notices odd behavior in citizens. The Mind Flayer’s presence grows quietly, setting the stage for terror and chaos.<br>
+    <span class="ep-title">2) Chapter Two: The Mall Rats</span>The gang enjoys summer at the Starcourt Mall. Eleven senses disruptions in Hawkins, while Steve and Robin investigate supernatural activity. Citizens unknowingly fall under the Mind Flayer’s influence. Small incidents escalate, showing the creature’s power and setting up the town’s gradual descent into horror.<br>
+    <span class="ep-title">3) Chapter Three: The Case of the Missing Lifeguard</span>Bizarre attacks strike Hawkins. Billy becomes possessed by the Mind Flayer. The gang discovers patterns connecting victims. Panic spreads as the Mind Flayer exerts control over townspeople. Personal relationships are strained under the looming supernatural threat, forcing the group to confront reality and plan a defense.<br>
+    <span class="ep-title">4) Chapter Four: The Sauna Test</span>The Mind Flayer’s influence spreads. Possessed citizens attack, creating panic. The gang tests its patterns, trying to contain the threat. Eleven works to understand the creature’s powers. Tension grows as ordinary life crumbles. Hawkins faces both supernatural and emotional dangers as the Mind Flayer manipulates fear and chaos.<br>
+    <span class="ep-title">5) Chapter Five: The Flayed</span>The Mind Flayer fully possesses victims, flaying them into monstrous forms. Chaos escalates in Hawkins. The gang coordinates to counter its attacks, realizing brute force isn’t enough. Personal courage, teamwork, and strategy are crucial as the creature’s army grows, threatening to overrun the town entirely.<br>
+    <span class="ep-title">6) Chapter Six: E Pluribus Unum</span>The gang identifies the Mind Flayer’s Soviet lab base. They plan to strike and contain the threat. Tensions mount as danger escalates. Relationships are tested under stress. Sacrifices loom, and Hawkins’ survival depends on understanding the Mind Flayer’s powers and exploiting its weaknesses.<br>
+    <span class="ep-title">7) Chapter Seven: The Bite</span>Possessed citizens spread chaos across Hawkins. Key characters are attacked, including Billy. The gang scrambles to save friends while strategizing against the Mind Flayer. Time is running out, and the creature’s army grows more aggressive, showing intelligence and ruthlessness. The town’s destruction becomes inevitable without immediate action.<br>
+    <span class="ep-title">8) Chapter Eight: The Battle of Starcourt</span>The epic finale: the gang confronts the Mind Flayer at Starcourt Mall. Explosions, monster battles, and emotional sacrifices define the fight. Hopper seemingly dies, Hawkins is partially destroyed, and the Mind Flayer is temporarily defeated temporarily. Relationships are tested, and the town struggles to recover, leaving a dark shadow for the future.`,
+
+    'S4': `<b> Season 4 </b><br>Several months after Hawkins’ mall disaster, the gang is separated across the U.S. and Russia. A new villain, Vecna, terrorizes Hawkins, killing teenagers and spreading fear. Eleven struggles with lost powers while friends investigate Vecna’s patterns. Secrets of the Upside Down, Dr. Brenner, and Eleven’s past emerge, leading to high-stakes confrontations and tragedy.<br><br><b></b><br>
+    <span class="ep-title">1) Chapter One: The Hellfire Club</span>The gang navigates high school and new dynamics while Vecna begins killing teens in Hawkins. Eleven struggles with trauma and lost powers. Mike, Dustin, Lucas, and friends detect supernatural anomalies. Small incidents foreshadow Vecna’s influence, hinting at deadly connections between Hawkins’ past, Eleven’s history, and the dark dimension.<br>
+    <span class="ep-title">2) Chapter Two: Vecna’s Curse</span>Vecna attacks a teenager, demonstrating terrifying psychic power. Nancy, Jonathan, and Steve investigate patterns of murders linked to Hawkins’ dark history. Max becomes a target, revealing the danger is personal. The town grows fearful as the supernatural threat escalates and Vecna’s influence spreads unseen.<br>
+    <span class="ep-title">3) Chapter Three: The Monster and the Superhero</span>Eleven recalls her childhood under Dr. Brenner, learning about the experiments that shaped her. The gang studies Vecna’s attack patterns, aiming to protect potential victims. Hawkins faces escalating terror as Vecna manipulates minds. Relationships and courage are tested, while Eleven struggles with vulnerability and the challenge of regaining her powers.<br>
+    <span class="ep-title">4) Chapter Four: Dear Billy</span>Max becomes Vecna’s primary target, trapped in psychic torment. The gang races to save her, risking lives. Eleven trains to regain powers. Emotional bonds are tested as the dark forces strike close to home. The Upside Down’s influence grows, threatening to destroy Hawkins entirely.<br>
+    <span class="ep-title">5) Chapter Five: The Nina Project</span>Flashbacks reveal how Dr. Brenner suppressed Eleven’s powers in childhood. Vecna’s origin as Henry Creel / One is uncovered. The gang strategizes to counter the villain’s growing menace. Eleven gains critical insight into her abilities and their limits, preparing for confrontation. Hawkins braces for the coming chaos.<br>
+    <span class="ep-title">6) Chapter Six: The Dive</span>The gang executes risky plans to rescue Max from Vecna’s psychic realm. Eleven faces Vecna’s traps, testing her regained abilities. Explosions of memory and trauma reveal hidden truths. Hawkins’ citizens remain under threat, and the team prepares for the final showdown against the powerful mind manipulator.<br>
+    <span class="ep-title">7) Chapter Seven: The Massacre at Hawkins Lab</span>Past and present collide: Vecna’s identity and motivations are revealed. Eleven, Max, and friends confront trauma while planning decisive action. The history of Hawkins Lab is exposed, showing the experiments that created Vecna and Eleven. Stakes are highest, and personal courage defines the gang’s next moves.<br>
+    <span class="ep-title">8) Chapter Eight: Papa</span>Eleven reconciles with Dr. Brenner, confronting her past trauma. The gang finalizes strategies to counter Vecna. Emotional and psychic battles dominate as the town faces imminent danger. The stage is set for Season 5, leaving unresolved threads, lingering threats, and the Upside Down’s menace looming over Hawkins.`,
+
+    'S5': `<b>  Season 5 </b><br>Hawkins faces its final battle against the Upside Down. Vecna kidnaps children, rips open rifts, and threatens reality. The gang reunites across fractured lives to stop him. Secrets about the Upside Down, Holly’s fate, and Vecna’s origin unfold. Sacrifices, psychic battles, and emotional confrontations define the epic conclusion of Hawkins’ saga.<br><br><b></b><br>
+    <span class="ep-title">1) Chapter One: The Crawl</span>The gang reunites to track Vecna’s rifts while Hawkins is under military quarantine. Holly is missing, and strange phenomena appear town-wide. Will’s visions guide the group. Old conflicts and fears resurface as they strategize, setting the stage for the final confrontation against Vecna and the Upside Down’s escalating threat.<br>
+    <span class="ep-title">2) Chapter Two: The Vanishing of Holly Wheeler</span>Holly Wheeler is abducted by a Demogorgon. The group splits to investigate and rescue her. Panic spreads in Hawkins. Each character’s skills and courage are tested as they confront supernatural forces. Vecna’s power grows stronger, showing his ability to manipulate fear and control events from the Upside Down.<br>
+    <span class="ep-title">3) Chapter Three: The Turnbow Trap</span>Will’s psychic insights reveal Vecna’s hive mind. The gang sets traps to locate Holly and weaken Vecna. Tension rises as dangers increase. Eleven, Max, and other key characters face personal stakes. The town braces for escalating supernatural chaos as the team plans to confront the villain.<br>
+    <span class="ep-title">4) Chapter Four: Sorcerer</span>The crew faces psychic and physical attacks from Vecna. Plans to defeat him become riskier. Relationships are tested under extreme stress. Eleven and the group discover more about Vecna’s vulnerabilities while Hawkins citizens experience growing fear. Stakes escalate as personal and town-wide consequences collide.<br>
+    <span class="ep-title">5) Chapter Five: Shock Jock</span>Vecna’s attacks intensify. The gang uncovers more of his history and methods. Personal trauma and fear become weapons he uses. Hawkins teeters between panic and chaos. The group coordinates strategies while balancing emotional vulnerabilities. Every action counts, as failure could destroy the town and its inhabitants.<br>
+    <span class="ep-title">6) Chapter Six: Escape from Camazotz</span>Holly and Max confront Vecna’s psychic traps. Eleven and friends explore mind-realm “Camazotz” to rescue them. Past traumas are revisited, testing courage and loyalty. The Upside Down’s influence grows, threatening to merge with Hawkins. High-risk strategies are employed as the team faces near-impossible odds.<br>
+    <span class="ep-title">7) Chapter Seven: The Bridge</span>The gang prepares for the ultimate assault on Vecna. Will uncovers key insights. Emotional stakes peak, relationships are strained, and the threat of loss looms. The team unites for a high-stakes confrontation. The fate of kidnapped children and Hawkins’ survival hangs in the balance.<br>
+    <span class="ep-title">8) Chapter Eight: The Rightside Up</span>The finale: the gang enters the Upside Down to stop Vecna once and for all. Eleven, Will, Max, and others face life-threatening trials. Memories, sacrifices, and powers are tested. Vecna is confronted, the rifts are closed, and the series concludes with closure, devastation, and hope for Hawkins’ future.`
+  };
+
+  function shSeason(s) {
+    const d = document.getElementById('season-detail');
+    d.innerHTML = data[s];
+    d.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
